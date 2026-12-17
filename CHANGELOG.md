@@ -22,16 +22,23 @@ All notable changes to this project will be documented in this file.
 
 ### Bug Fixes
 
+- Member autocomplete now works when a table or schema name is uppercase or mixed case and the prefix is typed in a different case ([#1200](https://github.com/tconbeer/harlequin/issues/1200)).
+- The debug info screen no longer crashes when moving focus between its sections, and Page Up and Page Down now scroll it ([#1201](https://github.com/tconbeer/harlequin/issues/1201)).
+- The overwrite confirm shows the file path as literal text, so a path containing brackets does not crash the dialog or hide part of the name.
+- Choosing a path in the save, Open Folder, or Open File browser does not insert that path into the query.
+
+## [2.18.0] - 2026-11-25
+
+### Bug Fixes
+
 - For SQLite, the Data Catalog's **Describe** action now inserts a query that runs, and **Show DDL** shows the right DDL for tables and views in an attached database.
 - For DuckDB, a bare `.open` in an init script no longer fails when the main database is in-memory ([#1207](https://github.com/tconbeer/harlequin/issues/1207)).
 - For DuckDB, more column types (such as `ENUM`, `JSON` and `UNION`) now have a type label instead of `?`, and `ARRAY` columns are labeled as lists ([#1207](https://github.com/tconbeer/harlequin/issues/1207)).
 - For DuckDB, nanosecond values like `TIMESTAMP_NS` no longer crash the Results Viewer; they show to the microsecond, and infinite timestamps show as ∞ ([#1207](https://github.com/tconbeer/harlequin/issues/1207)).
 - For DuckDB, `BIGNUM` (formerly `VARINT`) values now show as integers instead of raw bytes in the Results Viewer ([#1214](https://github.com/tconbeer/harlequin/issues/1214)).
 - With duckdb 2.0, `VARIANT` values now show as the values they hold instead of raw bytes in the Results Viewer.
-- Member autocomplete now works when a table or schema name is uppercase or mixed case and the prefix is typed in a different case ([#1200](https://github.com/tconbeer/harlequin/issues/1200)).
-- The debug info screen no longer crashes when moving focus between its sections, and Page Up and Page Down now scroll it ([#1201](https://github.com/tconbeer/harlequin/issues/1201)).
-- The overwrite confirm shows the file path as literal text, so a path containing brackets does not crash the dialog or hide part of the name.
-- Choosing a path in the save, Open Folder, or Open File browser does not insert that path into the query.
+- Secrets that contain an escaped quote (`\'` in a connection string, `''` in SQL) are now masked whole instead of leaking the part after the quote ([#1236](https://github.com/tconbeer/harlequin/issues/1236)).
+- For DuckDB, an init script that contains comments no longer fails to connect ([#1244](https://github.com/tconbeer/harlequin/issues/1244)).
 
 ## [2.17.0] - 2026-10-26
 
@@ -1202,7 +1209,8 @@ All notable changes to this project will be documented in this file.
 
 - Use the DuckDB CLI.
 
-[unreleased]: https://github.com/tconbeer/harlequin/compare/2.17.0...HEAD
+[unreleased]: https://github.com/tconbeer/harlequin/compare/2.18.0...HEAD
+[2.18.0]: https://github.com/tconbeer/harlequin/compare/2.17.0...2.18.0
 [2.17.0]: https://github.com/tconbeer/harlequin/compare/2.16.2...2.17.0
 [2.16.2]: https://github.com/tconbeer/harlequin/compare/2.16.1...2.16.2
 [2.16.1]: https://github.com/tconbeer/harlequin/compare/2.16.0...2.16.1

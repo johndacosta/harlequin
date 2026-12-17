@@ -19,8 +19,8 @@ repos:
           - duckdb>=1.5.1
           - shandy-sqlfmt[jinjafmt]
           - "textual==8.2.8"
-          - "textual-fastdatatable==0.17.1"
-          - "textual-textarea==0.18.1"
+          - "textual-fastdatatable==0.19.5"
+          - "textual-textarea==0.18.5"
           - pytest
           # reaches this environment transitively in the project's, through
           # pytest-textual-snapshot, so it has to be asked for by name here
